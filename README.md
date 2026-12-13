@@ -29,6 +29,14 @@ Run it in every checkout you build from (for example
 | `qcwlan8974cfg.dat` (same format as `WCNSS_cfg.dat`) | `/vendor/firmware/wlan/prima/WCNSS_cfg.dat` |
 | `<Name>_cal_8974.acdb` | `/system/etc/acdbdata/MTP/MTP_<Name>_cal.acdb` |
 
+The ACDB files are converted on the way (`tools/acdb-apptype.py`): Windows
+Phone indexes the audio processing calibration by app type
+`0x11134`-`0x1113F`, while the msm8974 `libacdbloader` asks for `0x11130`, so
+with the files as they come from Windows no calibration and no ADM/ASM
+topology ever reached the ADSP (`-8` in the log). The script renames
+`DEFAULT_RX`/`DEFAULT_TX` to `0x11130` in the calibration tables and in the
+app type → topology lists; nothing else changes.
+
 `bandit-vendor.mk` lists whatever is present in `proprietary-local/` before
 the generic files, so the 1520 files win. If the folder is missing the build
 still works, without them (and without Venus firmware).
