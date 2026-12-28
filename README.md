@@ -57,7 +57,12 @@ modules):
   (bacon, lineage-18.1); only `libmmcamera2_sensor_modules.so` is changed, with
   its sensor list renamed to `karma` (rear) and `skyphd` (front);
 - `libchromatix_karma_*.so` and `libchromatix_skyphd_*.so`: the rear and front
-  module tuning (colour matrices, white balance references, colour shading);
+  module tuning (colour matrices, white balance references, colour shading).
+  On the rear one noise filter, sharpness and tone curves follow the original
+  camera data of the module; the two `*_bin10us.so` are the binning files with
+  the exposure table scaled for the 10 us sensor lines;
+- `libactuator_dw9714_*.so`: focus tuning, with the rest position of the lens
+  at infinity for this module (step 369 instead of 404/420);
 - `lumia-ois-104541NN.bin`: firmware, init and mode blocks of the rear focus /
   OIS controller for each Karma module revision; the kernel loads the one of
   the module it reads.
